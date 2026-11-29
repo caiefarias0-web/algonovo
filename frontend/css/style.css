@@ -136,6 +136,20 @@ cursor: pointer;
   .frase-destaque {
     font-size: 1.2rem;
   }
+
+  .planeta .olho {
+    width: 30px;
+    height: 30px;
+  }
+
+  .planeta .olho .pupila {
+    width: 15px;
+    height: 15px;
+  }
+
+  .planeta {
+    gap: 36px;
+  }
 }
 
 /* ============================================================
