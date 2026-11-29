@@ -8,7 +8,7 @@
 
 Projeto de estudo e portfólio que combina um **backend em Python (FastAPI)** com um **frontend feito à mão em HTML, CSS e JavaScript puro**. O destaque visual é um planeta Terra que gira continuamente e acompanha o cursor com seus olhos.
 
-> **Demonstração:** em breve (Vercel).
+> **Demonstração:** https://algonovo-c07xj6nq3-caue-d209.vercel.app/
 
 ---
 
