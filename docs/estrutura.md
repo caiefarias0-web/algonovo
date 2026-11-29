@@ -4,39 +4,36 @@
 
 | Arquivo | Função |
 | --- | --- |
-| `README.md` | Apresentação, instalação, execução e estrutura. |
-| `.env.example` | Modelo de variáveis de ambiente (sem valores secretos). |
-| `.gitignore` | Exclui `.venv`, `__pycache__`, `.env`, logs e arquivos do sistema. |
+| `README.md` | Apresentação em primeira pessoa, execução, API e aprendizados. |
+| `pyproject.toml` | Nome do projeto e entrypoint FastAPI usado pela Vercel. |
+| `.env.example` | Modelo de variáveis de ambiente (sem valores). |
+| `.gitignore` | Exclui `.venv`, `__pycache__`, `.env`, chaves e arquivos do sistema. |
+| `screenshots/` | Capturas da página inicial e da página Sobre. |
 
 ## `backend/`
 
 | Arquivo | Função |
 | --- | --- |
-| `main.py` | Cria a aplicação FastAPI, configura CORS, registra rotas e serve o frontend. |
-| `routes/api.py` | Define os endpoints da API. |
+| `main.py` | App FastAPI, CORS restrito, headers de segurança, páginas e arquivos estáticos. |
+| `routes/api.py` | Endpoints `/api/status`, `/api/saudacao/{nome}` e `/api/mensagem`. |
 | `services/mensagens.py` | Funções de lógica de negócio separadas das rotas. |
-| `requirements.txt` | Dependências Python (FastAPI e Uvicorn). |
-| `__init__.py` | Marca os diretórios como pacotes Python. |
+| `requirements.txt` | FastAPI e Uvicorn. |
 
 ## `frontend/`
 
 | Arquivo | Função |
 | --- | --- |
-| `index.html` | Página inicial com o planeta animado. |
-| `sobre.html` | Página de apresentação pessoal. |
-| `css/style.css` | Cores, tipografia, layout, animações e responsividade. |
-| `js/script.js` | Movimento dos olhos, inclinação do planeta e chamada à API. |
-| `assets/` | Imagens da Terra, floresta e foto pessoal. |
+| `index.html` | Página inicial: planeta, explicações, teste da API e links. |
+| `sobre.html` | Página sobre mim, aprendizados e dificuldades. |
+| `css/style.css` | Cores, tipografia, animação, responsividade e estados de foco. |
+| `js/script.js` | Olhos que seguem o cursor e chamada à API com tratamento de estados. |
+| `assets/` | Terra (NASA), floresta, foto pessoal e um README explicativo. |
+| `robots.txt` e `sitemap.xml` | Arquivos para mecanismos de busca. |
 
 ## `docs/`
 
-Documentação técnica: estrutura, backend, frontend, aprendizado e segurança.
+Documentação: estrutura, backend, frontend, API, segurança e aprendizado.
 
-## Fluxo de uma requisição
+## Fluxo
 
-1. O navegador abre `/` e `main.py` devolve `frontend/index.html`.
-2. O HTML carrega `/css/style.css` e `/js/script.js` via `StaticFiles`.
-3. O JavaScript chama `/api/status`; `routes/api.py` responde com JSON.
-4. A resposta é exibida na página.
-
-O mesmo servidor Uvicorn entrega o frontend e a API, dispensando múltiplos terminais.
+O navegador carrega o HTML servido pelo Uvicorn; o CSS e o JS vêm de `/css` e `/js`. O botão de teste chama `/api/status` e recebe um JSON. O mesmo servidor entrega tudo, sem necessidade de outro terminal.

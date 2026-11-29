@@ -4,65 +4,133 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Sobre — Algo Novo</title>
+    <meta
+      name="description"
+      content="Sobre o Algo Novo: quem desenvolveu, por que o projeto existe e o que foi aprendido durante a construção."
+    />
+    <meta name="theme-color" content="#0b1d26" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://algonovo-caue-d209.vercel.app/sobre.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content="Sobre — Algo Novo" />
+    <meta
+      property="og:description"
+      content="A história por trás do projeto: curiosidade, prática e código escrito à mão."
+    />
+    <meta property="og:url" content="https://algonovo-caue-d209.vercel.app/sobre.html" />
+    <meta property="og:image" content="https://algonovo-caue-d209.vercel.app/assets/minha-foto.jpg" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Sobre — Algo Novo" />
     <link rel="stylesheet" href="/css/style.css" />
   </head>
   <body class="pagina-sobre">
+    <a class="skip-link" href="#conteudo-sobre">Pular para o conteúdo</a>
+
     <main id="app">
       <header>
         <h1>Sobre o Algo Novo</h1>
-        <nav>
-          <a href="/">Voltar</a>
+        <nav aria-label="Navegação da página Sobre">
+          <a href="/">Voltar ao início</a>
+          <a href="/#sobre-resumo">Sobre o projeto</a>
         </nav>
       </header>
 
-      <section>
-        <img
-          class="foto-perfil"
-          src="/assets/minha-foto.jpg"
-          alt="Foto de Cauê Santos Farias"
-        />
-        <h2>Quem sou eu</h2>
-        <p class="texto-perfil">
-          Sou uma pessoa movida pela curiosidade e pela vontade de aprender
-          coisas novas, especialmente quando envolvem tecnologia e
-          desenvolvimento.
-        </p>
-      </section>
+      <div id="conteudo-sobre">
+        <section>
+          <img
+            class="foto-perfil"
+            src="/assets/minha-foto.jpg"
+            alt="Foto de Cauê Santos Farias"
+          />
+          <h2>Quem sou eu</h2>
+          <p class="texto-perfil">
+            Sou uma pessoa movida pela curiosidade e pela vontade de aprender
+            coisas novas, especialmente quando envolvem tecnologia e
+            desenvolvimento.
+          </p>
+        </section>
 
-      <section>
-        <h2>Por que fiz este site</h2>
-        <p class="frase-destaque">
-          A curiosidade me faz começar. A prática me ensina a construir.
-        </p>
-        <p class="texto-perfil">
-          Este site nasceu de uma ideia simples: aprender a desenvolver algo do
-          zero e entender, na prática, como funciona a construção de uma página
-          web.
-        </p>
-        <p class="texto-perfil">
-          Durante o desenvolvimento, utilizei HTML, CSS e JavaScript, contando
-          com o auxílio da inteligência artificial como uma espécie de
-          orientadora. Eu definia o que queria construir, recebia sugestões e
-          explicações e, em seguida, escrevia os códigos no VS Code, comparando
-          resultados, testando possibilidades e corrigindo o que não funcionava.
-        </p>
-        <p class="texto-perfil">
-          A proposta nunca foi criar uma ferramenta revolucionária ou resolver
-          um problema específico. Foi experimentar, aprender e descobrir até
-          onde minha curiosidade poderia me levar.
-        </p>
-        <p class="texto-perfil">
-          Cada detalhe construído representou uma oportunidade de aprender alguma
-          coisa nova. E, no final, mesmo sendo um projeto simples, ver uma ideia
-          sair da minha cabeça e ganhar forma através do código foi uma
-          experiência que gostei bastante.
-        </p>
-        <p class="texto-perfil">
-          Este é apenas mais um dos projetos de alguém que gosta de aprender,
-          experimentar e descobrir novas possibilidades através da tecnologia.
-          Ainda tenho muito a aprender, mas já comecei a construir.
-        </p>
-      </section>
+        <section>
+          <h2>Por que fiz este site</h2>
+          <p class="frase-destaque">
+            A curiosidade me faz começar. A prática me ensina a construir.
+          </p>
+          <p class="texto-perfil">
+            Este site nasceu de uma ideia simples: aprender a desenvolver algo do
+            zero e entender, na prática, como funciona a construção de uma página
+            web.
+          </p>
+          <p class="texto-perfil">
+            Durante o desenvolvimento, utilizei HTML, CSS e JavaScript, contando
+            com o auxílio da inteligência artificial como uma espécie de
+            orientadora. Eu definia o que queria construir, recebia sugestões e
+            explicações e, em seguida, escrevia os códigos no VS Code, comparando
+            resultados, testando possibilidades e corrigindo o que não funcionava.
+            As escolhas de layout, as cores e o conceito do planeta foram
+            decididos por mim; a IA ajudou a explicar e a apontar caminhos.
+          </p>
+          <p class="texto-perfil">
+            A proposta nunca foi criar uma ferramenta revolucionária ou resolver
+            um problema específico. Foi experimentar, aprender e descobrir até
+            onde minha curiosidade poderia me levar.
+          </p>
+          <p class="texto-perfil">
+            Cada detalhe construído representou uma oportunidade de aprender alguma
+            coisa nova. E, no final, mesmo sendo um projeto simples, ver uma ideia
+            sair da minha cabeça e ganhar forma através do código foi uma
+            experiência que gostei bastante.
+          </p>
+        </section>
+
+        <section>
+          <h2>O que eu queria aprender</h2>
+          <p class="texto-perfil">
+            Eu queria entender como uma página é estruturada, como o CSS controla
+            aparência e movimento, como o JavaScript reage ao mouse e como um
+            servidor em Python responde a uma requisição do navegador. Também
+            queria praticar a organização do código em pastas e a escrita de
+            documentação.
+          </p>
+        </section>
+
+        <section>
+          <h2>Dificuldades que encontrei</h2>
+          <p class="texto-perfil">
+            A parte mais complicada foi fazer o olho funcionar como eu imaginava.
+            Em uma das tentativas, a pupila se movia junto com a Terra e aparecia
+            uma segunda mancha preta fixa no olho. Reorganizei a estrutura em
+            camadas, separei a parte branca da pupila e limito o deslocamento para
+            que ela nunca saia do olho. Também tive que ajustar o tamanho no
+            celular e aprender a usar <code>prefers-reduced-motion</code> para
+            respeitar quem prefere menos movimento.
+          </p>
+        </section>
+
+        <section>
+          <h2>O que ficou pronto</h2>
+          <p class="texto-perfil">
+            O planeta gira em CSS, os olhos seguem o cursor, o botão consulta a
+            API e mostra a resposta na tela, e as páginas têm documentação no
+            repositório. Ainda tenho muito a aprender, mas já comecei a construir.
+          </p>
+        </section>
+
+        <section id="projeto-github">
+          <h2>Projeto no GitHub</h2>
+          <p class="texto-perfil">
+            <a href="https://github.com/caiefarias0-web/algonovo" target="_blank" rel="noopener noreferrer"
+              >Ver código no GitHub</a
+            >
+            ·
+            <a href="https://algonovo-caue-d209.vercel.app/" target="_blank" rel="noopener noreferrer"
+              >Abrir demonstração</a
+            >
+          </p>
+        </section>
+      </div>
     </main>
+
+    <script src="/js/script.js"></script>
   </body>
 </html>

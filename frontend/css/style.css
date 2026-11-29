@@ -1,9 +1,11 @@
-/* Algo Novo — estilos gerais */
+/* Algo Novo — estilos */
 
 :root {
   --fundo: #0b1d26;
   --texto: #e8f1f2;
+  --texto-suave: #b9cbd1;
   --destaque: #5ad1c0;
+  --borda: rgba(90, 209, 192, 0.35);
 }
 
 * {
@@ -12,151 +14,125 @@
   padding: 0;
 }
 
-body {
-  background: var(--fundo);
-  color: var(--texto);
-  font-family: system-ui, -apple-system, sans-serif;
-  padding: 2rem;
-}
-header {
-  border-bottom: 1px solid var(--destaque);
-padding-bottom: 1rem;
-margin-bottom: 2rem;
+html {
+  scroll-behavior: smooth;
 }
 
-nav{
+body {
+  min-height: 100vh;
+  padding: clamp(1.25rem, 4vw, 3rem);
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 1rem;
+  line-height: 1.7;
+  background-image: linear-gradient(rgba(11, 29, 38, 0.9), rgba(11, 29, 38, 0.9)),
+    url("/assets/floresta.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--destaque);
+  color: var(--fundo);
+  padding: 0.5rem 1rem;
+  z-index: 10;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+main {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+header {
+  padding-bottom: 1.25rem;
+  margin-bottom: 2.5rem;
+  border-bottom: 1px solid var(--borda);
+}
+
+h1 {
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+h2 {
+  color: var(--destaque);
+  font-size: clamp(1.3rem, 3.5vw, 1.7rem);
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+h3 {
+  font-size: 1.1rem;
+  margin: 1.75rem 0 0.5rem;
+  color: var(--texto);
+}
+
+p {
+  color: var(--texto-suave);
+  margin-bottom: 1rem;
+  max-width: 68ch;
+}
+
+code {
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 0.9em;
+  color: var(--destaque);
+}
+
+nav {
   display: flex;
-  gap: 1.5rem;
+  flex-wrap: wrap;
+  gap: 1.25rem;
   margin-top: 1rem;
 }
 
-nav a {
-  color: var(--texto);
-  text-decoration: none;
+a {
+  color: var(--destaque);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
 }
 
+a:hover {
+  color: var(--texto);
+}
+
+:focus-visible {
+  outline: 2px solid var(--destaque);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
 
 section {
-  margin-bottom: 2.5rem;
+  margin-bottom: 3rem;
 }
 
-section h2 {
-  color: var(--destaque);
-  margin-bottom: 0.5rem;
-}
-
-section p {
-  line-height: 1.6;
-}
-
-.planeta {
-  width: 520px;
-  height: 520px;
-  background: radial-gradient(circle at 30% 30%, #5ad1c0, #1b7a8c 60%, #0b3d52);
-border-radius: 50%;
-margin: 2rem auto;
-box-shadow: 0 0 40px rgba(90, 209, 192, 0.35);
-}
-
-button {
-background: var(--destaque);
-color: var(--fundo);
-border: none;
-padding: 0.6rem 1.2rem;
-border-radius: 6px;
-font-size: 1rem;
-cursor: pointer;
-}
-
-@media (max-width:600px) {
-  .planeta {
-    width: 220px;
-    height: 220px;
-  }
-}
-
+/* Planeta -------------------------------------------------------------- */
 .planeta {
   position: relative;
+  width: min(520px, 90vw);
+  aspect-ratio: 1;
+  margin: 2rem auto;
+  border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 90px;
+  box-shadow: 0 0 60px rgba(90, 209, 192, 0.28);
+  transition: transform 0.3s ease-out;
 }
 
-/* ============================================================
-   Planeta com imagem real da Terra (continentes e oceanos)
-   Esta regra vem por último e substitui o gradiente anterior.
-   ============================================================ */
-.planeta {
-  background-image: url("/assets/terra.png");
-  background-size: cover;
-  background-position: center;
-  box-shadow: 0 0 60px rgba(90, 209, 192, 0.45);
-}
-
-/* ============================================================
-   Página Sobre — fundo de floresta com camada escura
-   ============================================================ */
-.pagina-sobre {
-  background-image: linear-gradient(rgba(11, 29, 38, 0.82), rgba(11, 29, 38, 0.82)),
-    url("/assets/floresta.jpg");
-  background-size: cover;
-  background-position: center;
-  min-height: 100vh;
-}
-
-.foto-perfil {
-  width: 220px;
-  height: 220px;
-  border-radius: 50%;
-  object-fit: cover;
-  object-position: center top;
-  border: 4px solid var(--destaque);
-  margin-bottom: 1.5rem;
-}
-
-.texto-perfil {
-  max-width: 680px;
-  line-height: 1.8;
-  margin-bottom: 1rem;
-}
-
-.frase-destaque {
-  max-width: 680px;
-  color: var(--destaque);
-  font-size: 1.5rem;
-  font-weight: 700;
-  line-height: 1.4;
-  margin: 1rem 0 1.5rem;
-  padding-left: 1rem;
-  border-left: 3px solid var(--destaque);
-}
-
-@media (max-width: 600px) {
-  .frase-destaque {
-    font-size: 1.2rem;
-  }
-
-  .planeta .olho {
-    width: 30px;
-    height: 30px;
-  }
-
-  .planeta .olho .pupila {
-    width: 15px;
-    height: 15px;
-  }
-
-  .planeta {
-    gap: 36px;
-  }
-}
-
-/* ============================================================
-   Terra girando sozinha + planeta inclinando com o mouse
-   ============================================================ */
-
-/* A imagem fica na camada interna (.terra), que gira como um globo */
 .terra {
   position: absolute;
   inset: 0;
@@ -167,41 +143,24 @@ cursor: pointer;
   animation: girarTerra 40s linear infinite;
 }
 
-/* Roteiro: o próprio círculo gira de 0 até 360 graus */
 @keyframes girarTerra {
   from { transform: rotate(0deg); }
-  to   { transform: rotate(360deg); }
+  to { transform: rotate(360deg); }
 }
 
-/* Fundo de floresta em todo o site, com camada escura para legibilidade */
-body {
-  background-image: linear-gradient(rgba(11, 29, 38, 0.88), rgba(11, 29, 38, 0.88)),
-    url("/assets/floresta.jpg");
-  background-size: cover;
-  background-position: center;
-  background-attachment: fixed;
-}
-
-/* Faz a inclinação ser suave */
-.planeta {
-  transition: transform 0.3s ease-out;
-}
-
-/* Olhos: branco fixo, pupila preta que segue o cursor */
 .olho {
   width: 44px;
   height: 44px;
   background: #ffffff;
   border-radius: 50%;
   position: relative;
-  z-index: 3;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: center;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
 }
 
-/* Parte preta (pupila) — é ela que se move */
 .pupila {
   width: 22px;
   height: 22px;
@@ -211,7 +170,6 @@ body {
   transition: transform 0.05s linear;
 }
 
-/* Brilho em cima da pupila */
 .pupila::after {
   content: "";
   position: absolute;
@@ -221,4 +179,126 @@ body {
   height: 7px;
   background: rgba(255, 255, 255, 0.95);
   border-radius: 50%;
+}
+
+.frase-planeta {
+  text-align: center;
+  font-size: clamp(1.1rem, 3vw, 1.4rem);
+  color: var(--texto);
+  margin: 1.5rem auto 0;
+}
+
+/* Botão e estados da API ------------------------------------------------ */
+button {
+  background: var(--destaque);
+  color: var(--fundo);
+  border: 1px solid transparent;
+  padding: 0.65rem 1.3rem;
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  background: #7ee0d1;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+#resultado-api {
+  margin-top: 0.85rem;
+  min-height: 1.6rem;
+}
+
+.estado-carregando { color: var(--texto-suave); }
+.estado-sucesso { color: var(--destaque); }
+.estado-erro { color: #f0a08f; }
+
+/* Página Sobre ---------------------------------------------------------- */
+.pagina-sobre {
+  background-image: linear-gradient(rgba(11, 29, 38, 0.88), rgba(11, 29, 38, 0.88)),
+    url("/assets/floresta.jpg");
+}
+
+.foto-perfil {
+  display: block;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center top;
+  border: 3px solid var(--borda);
+  margin-bottom: 1.5rem;
+}
+
+.texto-perfil {
+  line-height: 1.8;
+}
+
+.frase-destaque {
+  color: var(--destaque);
+  font-size: clamp(1.2rem, 3.5vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.5;
+  margin: 0.5rem 0 1.5rem;
+  padding-left: 1rem;
+  border-left: 3px solid var(--destaque);
+}
+
+/* Telas pequenas -------------------------------------------------------- */
+@media (max-width: 600px) {
+  body {
+    background-attachment: scroll;
+  }
+
+  nav {
+    gap: 0.85rem;
+  }
+
+  .planeta {
+    width: min(260px, 88vw);
+    gap: 36px;
+  }
+
+  .olho {
+    width: 30px;
+    height: 30px;
+  }
+
+  .pupila {
+    width: 15px;
+    height: 15px;
+  }
+
+  .pupila::after {
+    top: 2px;
+    left: 3px;
+    width: 5px;
+    height: 5px;
+  }
+
+  .foto-perfil {
+    width: 150px;
+    height: 150px;
+  }
+}
+
+/* Preferência por menos movimento --------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .terra {
+    animation: none;
+  }
+
+  .planeta,
+  .pupila {
+    transition: none;
+  }
 }

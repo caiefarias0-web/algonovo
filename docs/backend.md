@@ -1,33 +1,24 @@
 # Backend
 
-O backend roda em Python com **FastAPI**. Ele recebe requisições HTTP do navegador, processa e devolve respostas em JSON.
+O backend foi confirmado no código: é **Python 3 com FastAPI**, servido por **Uvicorn**. As dependências estão em `backend/requirements.txt` e a configuração do entrypoint em `pyproject.toml`.
 
 ## `main.py`
 
-- Cria `app = FastAPI(...)` com título e versão.
-- Configura `CORSMiddleware` para permitir chamadas do frontend local.
-- Registra o router definido em `routes/api.py`.
-- Serve `index.html` em `/` e `sobre.html` em `/sobre.html`.
-- Monta `css`, `js` e `assets` como arquivos estáticos.
+- Cria a aplicação FastAPI com título e versão.
+- Configura CORS com allowlist de origens locais, `allow_credentials=False`, métodos `GET` e `POST` e apenas o header `Content-Type`.
+- Aplica headers de segurança em todas as respostas: CSP (com `frame-ancestors 'none'`), `X-Content-Type-Options`, `Referrer-Policy` e `Permissions-Policy`.
+- Transforma exceções não previstas em `500` com mensagem genérica.
+- Serve `/`, `/sobre.html`, `/robots.txt` e `/sitemap.xml`.
+- Monta `/css`, `/js` e `/assets` como arquivos estáticos.
 
-## `routes/api.py`
+## Rotas
 
-| Método | Rota | Descrição |
-| --- | --- | --- |
-| GET | `/api/status` | Retorna `{"status": "ok", "mensagem": "Backend funcionando"}`. |
-| GET | `/api/saudacao/{nome}` | Recebe `nome` pela URL e devolve uma saudação. |
-| POST | `/api/mensagem` | Recebe `{"nome": ..., "texto": ...}` e responde confirmando. |
+As rotas estão em `routes/api.py` e são documentadas em [api.md](api.md).
 
-O prefixo `/api` é definido no `APIRouter`, evitando repetição.
+## Separação de responsabilidades
+
+As rotas chamam funções de `services/mensagens.py`, que contêm a lógica de montagem de saudações e respostas. Assim, a rota só cuida da comunicação HTTP.
 
 ## Validação
 
-`MensagemEntrada` usa **Pydantic**. Se o JSON estiver incompleto ou com tipos errados, o FastAPI responde automaticamente com erro `422`.
-
-## Erros
-
-`HTTPException(status_code=400, detail="...")` produz respostas de erro com código HTTP e mensagem.
-
-## Documentação automática
-
-O FastAPI gera uma interface interativa em **/docs**, útil para testar os endpoints sem o frontend.
+`MensagemEntrada` usa Pydantic com limites de tamanho. Campos inválidos geram resposta `422` automática.

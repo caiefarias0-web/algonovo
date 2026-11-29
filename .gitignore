@@ -9,14 +9,15 @@ __pycache__/
 venv/
 env/
 
-# Variáveis de ambiente e segredos
+# Segredos e variáveis de ambiente
 .env
 .env.*
 !.env.example
 *.pem
 *.key
+*.p12
 
-# Sistemas e editores
+# Sistema e editores
 .DS_Store
 Thumbs.db
 .idea/
@@ -26,3 +27,9 @@ Thumbs.db
 
 # Logs
 *.log
+
+# Ferramentas
+node_modules/
+playwright-report/
+test-results/
+coverage/

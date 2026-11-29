@@ -1,34 +1,29 @@
 # Frontend
 
-O frontend é composto por HTML semântico, CSS e JavaScript puro, servidos pelo mesmo Uvicorn do backend.
+HTML, CSS e JavaScript puro, servidos pelo mesmo Uvicorn do backend.
 
 ## Páginas
 
-- `index.html` — página inicial com o planeta animado, menu, seção de contato e botão de teste da API.
-- `sobre.html` — apresentação pessoal, com foto e texto, sobre fundo de floresta.
+- `index.html` — planeta, textos sobre o projeto, botão de teste da API e links para GitHub/demonstração.
+- `sobre.html` — foto, texto autoral, o que eu queria aprender, dificuldades e o que ficou pronto.
 
-## `style.css`
+## Estilos
 
-- Variáveis de cor em `:root` (`--fundo`, `--texto`, `--destaque`).
-- Layout com Flexbox e espaçamentos em `rem`.
-- `.planeta` com `border-radius: 50%`, brilho e `transition` para inclinação suave.
-- `.terra` com `animation: girarTerra 40s linear infinite` (rotação do globo).
-- `.olho` com brilho branco; os olhos se deslocam com `transform` via JavaScript.
-- `@media (max-width: 600px)` reduz o planeta e ajusta tipografia em telas pequenas.
+- Variáveis de cor em `:root` e Tipografia com `clamp()` para escalar entre celular e desktop.
+- `.planeta` usa `aspect-ratio: 1` e `width: min(520px, 90vw)`.
+- `.terra` gira com `animation: girarTerra 40s linear infinite`.
+- `.olho` é branco e fixo; `.pupila` é preta e se desloca com `transform`.
+- `:focus-visible` dá contorno visível em links e botões.
+- `@media (prefers-reduced-motion: reduce)` desliga a rotação e as transições.
+- `@media (max-width: 600px)` ajusta tamanhos e espaçamentos.
 
-## `script.js`
+## JavaScript
 
-- Seleciona planeta e olhos com `document.querySelector`.
-- Escuta `mousemove` em `document`.
-- Calcula a diferença entre o cursor e o centro do planeta com `getBoundingClientRect()`.
-- Move os olhos com `translate` (limitado a 16px) e inclina o planeta com `rotateX`/`rotateY`.
-- No clique do botão, usa `fetch("/api/status")` com `async/await` e escreve a resposta em `#resultado-api` via `textContent`.
+- Seleciona planeta e pupilas com `querySelector`.
+- Em `mousemove`, calcula a diferença entre o cursor e o centro do planeta com `getBoundingClientRect()` e limita o movimento das pupilas a 12 px.
+- Não registra o movimento do mouse quando `prefers-reduced-motion` está ativo.
+- No clique do botão: desabilita o botão, mostra "Consultando…", faz `fetch` de `/api/status`, valida `resposta.ok`, converte o JSON e confere os campos. Em qualquer falha, mostra mensagem genérica. Reabilita o botão no `finally`.
 
-## Convenções de seletores
+## SEO e compartilhamento
 
-| HTML | JavaScript |
-| --- | --- |
-| `id="resultado-api"` | `querySelector("#resultado-api")` |
-| `class="olho"` | `querySelector(".olho")` |
-
-IDs não podem conter espaços; use hífen para separar palavras.
+As duas páginas têm `meta description`, `canonical`, Open Graph e Twitter Cards. A página inicial também tem JSON-LD do tipo `CreativeWork`. `robots.txt` permite indexação e `sitemap.xml` lista as duas páginas.

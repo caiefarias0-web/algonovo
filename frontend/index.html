@@ -3,22 +3,58 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Algo Novo — um planeta interativo feito à mão</title>
     <meta
       name="description"
-      content="Algo Novo — um projeto de aprendizado com um planeta Terra animado, olhos que seguem o mouse e uma API em Python."
+      content="Um projeto de aprendizagem: planeta Terra animado em CSS, olhos que seguem o cursor e uma API em Python FastAPI. Feito por Cauê Farias."
     />
     <meta name="theme-color" content="#0b1d26" />
-    <title>Algo Novo — Planeta 3D</title>
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://algonovo-caue-d209.vercel.app/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="Algo Novo" />
+    <meta property="og:title" content="Algo Novo — um planeta interativo feito à mão" />
+    <meta
+      property="og:description"
+      content="Projeto de aprendizagem com planeta animado, interação com o mouse e API em Python."
+    />
+    <meta property="og:url" content="https://algonovo-caue-d209.vercel.app/" />
+    <meta property="og:image" content="https://algonovo-caue-d209.vercel.app/assets/terra.png" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Algo Novo — um planeta interativo feito à mão" />
+    <meta
+      name="twitter:description"
+      content="Projeto de aprendizagem com planeta animado, interação com o mouse e API em Python."
+    />
+    <meta name="twitter:image" content="https://algonovo-caue-d209.vercel.app/assets/terra.png" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "CreativeWork",
+        "name": "Algo Novo",
+        "description": "Projeto de aprendizagem com um planeta Terra animado, olhos que seguem o cursor e uma API em Python FastAPI.",
+        "author": { "@type": "Person", "name": "Cauê Santos Farias" },
+        "url": "https://algonovo-caue-d209.vercel.app/"
+      }
+    </script>
+
     <link rel="stylesheet" href="/css/style.css" />
   </head>
 
   <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
     <main id="app">
       <header>
-        <h1>Planeta 3D</h1>
+        <h1>Algo Novo</h1>
         <nav aria-label="Navegação principal">
           <a href="#inicio">Início</a>
-          <a href="/sobre.html">Sobre</a>
+          <a href="#sobre-resumo">Sobre o projeto</a>
+          <a href="/sobre.html">Sobre mim</a>
           <a
             href="https://www.linkedin.com/in/cauê-farias0"
             target="_blank"
@@ -28,22 +64,86 @@
         </nav>
       </header>
 
-      <section id="inicio">
-        <h2>Início</h2>
-        <div class="planeta">
-          <div class="terra"></div>
-          <div class="olho olho-esquerdo"><span class="pupila"></span></div>
-          <div class="olho olho-direito"><span class="pupila"></span></div>
-        </div>
-        <p>Cuidar do planeta é preservar o futuro de todos nós. 🌱</p>
-      </section>
+      <div id="conteudo">
+        <section id="inicio">
+          <h2>Início</h2>
+          <div class="planeta" aria-label="Planeta Terra animado com olhos que acompanham o cursor">
+            <div class="terra"></div>
+            <div class="olho olho-esquerdo"><span class="pupila"></span></div>
+            <div class="olho olho-direito"><span class="pupila"></span></div>
+          </div>
+          <p class="frase-planeta">Cuidar do planeta é preservar o futuro de todos nós.</p>
+        </section>
 
-      <section id="contato">
-        <h2>Contato</h2>
-        <p>Teste a comunicação com o backend Python.</p>
-        <button id="btn-testar" type="button">Testar API</button>
-        <p id="resultado-api" role="status" aria-live="polite"></p>
-      </section>
+        <section id="sobre-resumo">
+          <h2>O que é este projeto</h2>
+          <p>
+            Este site é um exercício de aprendizagem que construí do zero. A ideia
+            era simples: criar um planeta que girasse sozinho e cujos olhos
+            acompanhassem o mouse. Para isso, usei HTML para estruturar a página,
+            CSS para desenhar e animar o globo e JavaScript para calcular a
+            direção do olhar. O backend em Python, com FastAPI, serve as páginas e
+            responde a um endpoint de teste.
+          </p>
+          <p>
+            Não havia um problema de mercado para resolver. Eu queria entender,
+            na prática, como o navegador conversa com um servidor e como uma
+            ideia visual simples vira código.
+          </p>
+
+          <h3>Como o planeta funciona</h3>
+          <p>
+            A Terra é uma imagem recortada em círculo que gira com uma animação
+            CSS. Os olhos ficam em camadas separadas: a parte branca permanece
+            fixa e a pupila se desloca alguns poucos pixels na direção do cursor. O
+            JavaScript calcula a diferença entre o mouse e o centro do planeta e
+            limita esse movimento para que a pupila não saia do olho.
+          </p>
+
+          <h3>Como o frontend fala com o backend</h3>
+          <p>
+            O botão abaixo faz uma requisição <code>GET</code> para
+            <code>/api/status</code>. O servidor responde com um JSON simples e o
+            JavaScript escreve o resultado na página. Foi a primeira vez que
+            conectei as duas pontas de uma aplicação web.
+          </p>
+
+          <h3>O que aprendi</h3>
+          <p>
+            Aprendi a separar responsabilidades entre rotas e lógica no backend,
+            a usar variáveis CSS e <code>flexbox</code> no layout, a ouvir eventos
+            do mouse e a tratar estados de carregamento e erro numa requisição.
+            Também entendi na prática por que CORS, cabeçalhos de segurança e
+            acessibilidade importam, mesmo num projeto pequeno.
+          </p>
+          <p>
+            A inteligência artificial atuou como apoio: eu definia o que queria,
+            pedia explicações, escrevia e testava o código no VS Code, comparava
+            resultados e corrigia o que não funcionava. As decisões de layout,
+            as cores e o conceito do planeta foram meus.
+          </p>
+        </section>
+
+        <section id="contato">
+          <h2>Teste da API</h2>
+          <p>Verifique a comunicação entre o navegador e o servidor Python.</p>
+          <button id="btn-testar" type="button">Testar API</button>
+          <p id="resultado-api" role="status" aria-live="polite"></p>
+        </section>
+
+        <section id="projeto-github">
+          <h2>Projeto no GitHub</h2>
+          <p>
+            <a href="https://github.com/caiefarias0-web/algonovo" target="_blank" rel="noopener noreferrer"
+              >Ver código no GitHub</a
+            >
+            ·
+            <a href="https://algonovo-caue-d209.vercel.app/" target="_blank" rel="noopener noreferrer"
+              >Abrir demonstração</a
+            >
+          </p>
+        </section>
+      </div>
     </main>
 
     <script src="/js/script.js"></script>

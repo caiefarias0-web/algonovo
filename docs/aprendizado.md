@@ -1,35 +1,39 @@
 # Caminho de aprendizado
 
-Este registro documenta as etapas percorridas na construção do Algo Novo.
+## Etapas percorridas
 
-## Etapas concluídas
-
-| Etapa | Resultado |
+| Etapa | O que aconteceu |
 | --- | --- |
-| 1. Ambiente | Python 3 + ambiente virtual + FastAPI/Uvicorn instalados. |
-| 2. Estrutura | Separação clara entre `backend/`, `frontend/` e `docs/`. |
-| 3. Backend | API FastAPI com rotas, services e validação. |
-| 4. Teste da API | Endpoints verificados via `/docs` e `curl`. |
-| 5. Frontend preparado | HTML, CSS e JavaScript organizados. |
-| 6. HTML | Cabeçalho, navegação, seções e página Sobre. |
-| 7. CSS | Cores, tipografia, planeta, olhos, animação e responsividade. |
-| 8. JavaScript | Olhos que seguem o mouse e inclinação do planeta. |
-| 9. Integração | Botão que consome a API e exibe a resposta. |
-| 10. Responsividade e ajustes | @media, fundo de floresta, olho preto brilhante. |
-| 11. Publicação | Repositório no GitHub e deploy na Vercel. |
+| Ambiente | Criei um ambiente virtual e instalei FastAPI e Uvicorn. |
+| Estrutura | Separei `backend/`, `frontend/` e `docs/`. |
+| Backend | Escrevi rotas, services e validação com Pydantic. |
+| Teste da API | Testei os endpoints em `/docs` e com requisições diretas. |
+| HTML | Montei cabeçalho, navegação, seções e página Sobre. |
+| CSS | Defini cores, tipografia, planeta, olhos e responsividade. |
+| JavaScript | Fiz os olhos seguirem o mouse e o botão consultar a API. |
+| Integração | Exibi a resposta da API na página. |
+| Revisão | Corrigi CORS, headers de segurança, acessibilidade, SEO e documentação. |
+| Publicação | Repositório no GitHub e deploy na Vercel. |
 
-## O que foi construído
+## Dificuldades
 
-- Planeta com imagem real da NASA (domínio público) girando continuamente.
-- Olhos pretos com brilho que acompanham o cursor e inclinação suave do globo.
-- Integração frontend ↔ backend com `fetch`.
-- Página Sobre com apresentação pessoal e frase em destaque.
-- Documentação técnica completa.
+A maior dificuldade foi o olho. Houve uma versão em que a pupila girava junto com a Terra e aparecia uma segunda mancha preta. Reorganizei o HTML em camadas: a imagem da Terra em `.terra`, o branco do olho em `.olho` e a pupila em `.pupila`. Também limitei o deslocamento para a pupila não sair do olho.
 
-## Próximos exercícios
+No celular, os olhos ficaram grandes demais. Ajustei o tamanho e a distância entre eles dentro de um `@media`.
 
-- Adicionar formulário de contato com envio via API.
-- Criar mais endpoints (por exemplo, listar mensagens).
+Na integração, o botão primeiramente não tratava erros. Agora ele mostra carregamento, sucesso ou falha sem expor detalhes internos.
+
+## O que aprendi
+
+- Separar rotas e lógica de negócio no backend.
+- Usar variáveis CSS, Flexbox e `clamp()` para tipografia responsiva.
+- Ouvir eventos do mouse e calcular posições com `getBoundingClientRect()`.
+- Tratar `fetch` com estados de carregamento e erro.
+- Aplicar CORS restrito, headers de segurança e `prefers-reduced-motion`.
+- Escrever README e documentação que explicam o processo, não só o resultado.
+
+## Próximos passos
+
 - Escrever testes automatizados com pytest.
-- Melhorar a acessibilidade (foco de teclado e ARIA).
-- Publicar o README de perfil no GitHub.
+- Adicionar um formulário de contato com validação no backend.
+- Melhorar ainda mais a navegação por teclado.
