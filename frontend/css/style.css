@@ -1,0 +1,234 @@
+/* Algo Novo — estilos gerais */
+
+:root {
+  --fundo: #0b1d26;
+  --texto: #e8f1f2;
+  --destaque: #5ad1c0;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: system-ui, -apple-system, sans-serif;
+  padding: 2rem;
+}
+header {
+  border-bottom: 1px solid var(--destaque);
+padding-bottom: 1rem;
+margin-bottom: 2rem;
+}
+
+nav{
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+nav a {
+  color: var(--texto);
+  text-decoration: none;
+}
+
+
+section {
+  margin-bottom: 2.5rem;
+}
+
+section h2 {
+  color: var(--destaque);
+  margin-bottom: 0.5rem;
+}
+
+section p {
+  line-height: 1.6;
+}
+
+.planeta {
+  width: 520px;
+  height: 520px;
+  background: radial-gradient(circle at 30% 30%, #5ad1c0, #1b7a8c 60%, #0b3d52);
+border-radius: 50%;
+margin: 2rem auto;
+box-shadow: 0 0 40px rgba(90, 209, 192, 0.35);
+}
+
+button {
+background: var(--destaque);
+color: var(--fundo);
+border: none;
+padding: 0.6rem 1.2rem;
+border-radius: 6px;
+font-size: 1rem;
+cursor: pointer;
+}
+
+@media (max-width:600px) {
+  .planeta {
+    width: 220px;
+    height: 220px;
+  }
+}
+
+.planeta {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 90px;
+}
+
+.olho {
+  width: 70px;
+  height: 70px;
+  background: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.olho::after {
+  content: "";
+  width: 32px;
+  height: 32px;
+  background: #0b1d26;
+  border-radius: 50%;
+}
+
+/* ============================================================
+   Planeta com imagem real da Terra (continentes e oceanos)
+   Esta regra vem por último e substitui o gradiente anterior.
+   ============================================================ */
+.planeta {
+  background-image: url("/assets/terra.png");
+  background-size: cover;
+  background-position: center;
+  box-shadow: 0 0 60px rgba(90, 209, 192, 0.45);
+}
+
+/* Deixa os olhos um pouco menores sobre a imagem */
+.olho {
+  width: 58px;
+  height: 58px;
+  opacity: 0.92;
+}
+
+.olho::after {
+  width: 26px;
+  height: 26px;
+}
+
+/* ============================================================
+   Página Sobre — fundo de floresta com camada escura
+   ============================================================ */
+.pagina-sobre {
+  background-image: linear-gradient(rgba(11, 29, 38, 0.82), rgba(11, 29, 38, 0.82)),
+    url("/assets/floresta.jpg");
+  background-size: cover;
+  background-position: center;
+  min-height: 100vh;
+}
+
+.foto-perfil {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center top;
+  border: 4px solid var(--destaque);
+  margin-bottom: 1.5rem;
+}
+
+.texto-perfil {
+  max-width: 680px;
+  line-height: 1.8;
+  margin-bottom: 1rem;
+}
+
+.frase-destaque {
+  max-width: 680px;
+  color: var(--destaque);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 1rem 0 1.5rem;
+  padding-left: 1rem;
+  border-left: 3px solid var(--destaque);
+}
+
+@media (max-width: 600px) {
+  .frase-destaque {
+    font-size: 1.2rem;
+  }
+}
+
+/* ============================================================
+   Terra girando sozinha + planeta inclinando com o mouse
+   ============================================================ */
+
+/* A imagem fica na camada interna (.terra), que gira como um globo */
+.terra {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background-image: url("/assets/terra.png");
+  background-size: cover;
+  background-position: center;
+  animation: girarTerra 40s linear infinite;
+}
+
+/* Roteiro: o próprio círculo gira de 0 até 360 graus */
+@keyframes girarTerra {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* Olhos ficam acima da terra e centralizados no planeta */
+.olho {
+  position: relative;
+  z-index: 2;
+}
+
+/* Fundo de floresta em todo o site, com camada escura para legibilidade */
+body {
+  background-image: linear-gradient(rgba(11, 29, 38, 0.88), rgba(11, 29, 38, 0.88)),
+    url("/assets/floresta.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+/* Faz a inclinação ser suave */
+.planeta {
+  transition: transform 0.3s ease-out;
+}
+
+/* Olhos que acompanham o cursor */
+.olho {
+  width: 26px;
+  height: 26px;
+  background: #07141b;
+  border-radius: 50%;
+  position: relative;
+  z-index: 3;
+  box-shadow: 0 0 12px rgba(90, 209, 192, 0.6);
+  transition: transform 0.12s ease-out;
+}
+
+/* Brilho white no topo do olho preto */
+.olho::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 5px;
+  width: 8px;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+}

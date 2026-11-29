@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Algo Novo — um projeto de aprendizado com um planeta Terra animado, olhos que seguem o mouse e uma API em Python."
+    />
+    <meta name="theme-color" content="#0b1d26" />
+    <title>Algo Novo — Planeta 3D</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+
+  <body>
+    <main id="app">
+      <header>
+        <h1>Planeta 3D</h1>
+        <nav aria-label="Navegação principal">
+          <a href="#inicio">Início</a>
+          <a href="/sobre.html">Sobre</a>
+          <a
+            href="https://www.linkedin.com/in/cauê-farias0"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Contato</a
+          >
+        </nav>
+      </header>
+
+      <section id="inicio">
+        <h2>Início</h2>
+        <div class="planeta">
+          <div class="terra"></div>
+          <div class="olho olho-esquerdo"></div>
+          <div class="olho olho-direito"></div>
+        </div>
+        <p>Um planeta que acompanha você com o olhar.</p>
+      </section>
+
+      <section id="contato">
+        <h2>Contato</h2>
+        <p>Teste a comunicação com o backend Python.</p>
+        <button id="btn-testar" type="button">Testar API</button>
+        <p id="resultado-api" role="status" aria-live="polite"></p>
+      </section>
+    </main>
+
+    <script src="/js/script.js"></script>
+  </body>
+</html>
