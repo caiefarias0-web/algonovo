@@ -209,10 +209,10 @@ body {
   transition: transform 0.3s ease-out;
 }
 
-/* Olhos que acompanham o cursor: fundo branco com pupila preta */
+/* Olhos: branco fixo, pupila preta que segue o cursor */
 .olho {
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   background: #ffffff;
   border-radius: 50%;
   position: relative;
@@ -221,28 +221,26 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: transform 0.12s ease-out;
 }
 
-/* Parte preta (pupila) em cima do branco */
-.olho::after {
-  content: "";
-  width: 20px;
-  height: 20px;
+/* Parte preta (pupila) — é ela que se move */
+.pupila {
+  width: 22px;
+  height: 22px;
   background: #07141b;
   border-radius: 50%;
   position: relative;
+  transition: transform 0.05s linear;
 }
 
 /* Brilho em cima da pupila */
-.olho::before {
+.pupila::after {
   content: "";
   position: absolute;
-  top: 11px;
-  left: 13px;
-  width: 6px;
-  height: 6px;
+  top: 3px;
+  left: 4px;
+  width: 7px;
+  height: 7px;
   background: rgba(255, 255, 255, 0.95);
   border-radius: 50%;
-  z-index: 4;
 }

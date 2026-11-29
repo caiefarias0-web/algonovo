@@ -4,6 +4,8 @@
 const planeta = document.querySelector(".planeta");
 const olhoEsquerdo = document.querySelector(".olho-esquerdo");
 const olhoDireito = document.querySelector(".olho-direito");
+const pupilaEsquerda = document.querySelector(".olho-esquerdo .pupila");
+const pupilaDireita = document.querySelector(".olho-direito .pupila");
 
 document.addEventListener("mousemove", function (evento) {
   const x = evento.clientX;
@@ -15,11 +17,11 @@ document.addEventListener("mousemove", function (evento) {
 
   const diferencaX = (x - centroX) * 0.12;
   const diferencaY = (y - centroY) * 0.12;
-  const limite = 16;
-  const movimentoOlhoX = Math.max(-limite, Math.min(limite, diferencaX * 0.25));
-  const movimentoOlhoY = Math.max(-limite, Math.min(limite, diferencaY * 0.25));
-  olhoEsquerdo.style.transform = `translate(${movimentoOlhoX}px, ${movimentoOlhoY}px)`;
-  olhoDireito.style.transform = `translate(${movimentoOlhoX}px, ${movimentoOlhoY}px)`;
+  const limite = 12;
+  const movimentoPupilaX = Math.max(-limite, Math.min(limite, diferencaX * 0.35));
+  const movimentoPupilaY = Math.max(-limite, Math.min(limite, diferencaY * 0.35));
+  pupilaEsquerda.style.transform = `translate(${movimentoPupilaX}px, ${movimentoPupilaY}px)`;
+  pupilaDireita.style.transform = `translate(${movimentoPupilaX}px, ${movimentoPupilaY}px)`;
   planeta.style.transform = `rotateY(${diferencaX * 0.08}deg) rotateX(${-diferencaY * 0.08}deg)`;
 });
 
