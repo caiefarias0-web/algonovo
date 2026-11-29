@@ -83,24 +83,6 @@ cursor: pointer;
   gap: 90px;
 }
 
-.olho {
-  width: 70px;
-  height: 70px;
-  background: white;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.olho::after {
-  content: "";
-  width: 32px;
-  height: 32px;
-  background: #0b1d26;
-  border-radius: 50%;
-}
-
 /* ============================================================
    Planeta com imagem real da Terra (continentes e oceanos)
    Esta regra vem por último e substitui o gradiente anterior.
@@ -110,18 +92,6 @@ cursor: pointer;
   background-size: cover;
   background-position: center;
   box-shadow: 0 0 60px rgba(90, 209, 192, 0.45);
-}
-
-/* Deixa os olhos um pouco menores sobre a imagem */
-.olho {
-  width: 58px;
-  height: 58px;
-  opacity: 0.92;
-}
-
-.olho::after {
-  width: 26px;
-  height: 26px;
 }
 
 /* ============================================================
@@ -187,12 +157,6 @@ cursor: pointer;
 @keyframes girarTerra {
   from { transform: rotate(0deg); }
   to   { transform: rotate(360deg); }
-}
-
-/* Olhos ficam acima da terra e centralizados no planeta */
-.olho {
-  position: relative;
-  z-index: 2;
 }
 
 /* Fundo de floresta em todo o site, com camada escura para legibilidade */
